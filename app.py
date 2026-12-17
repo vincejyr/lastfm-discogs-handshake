@@ -137,8 +137,23 @@ def api_release(release_id):
         "id": item["id"],
         "artist": item["artist"],
         "title": item["title"],
+        "year": item.get("year"),
+        "cover": _cover_url(item["release"]),
         "tracks": tracks,
     })
+
+
+def _cover_url(release):
+    """The release's main cover at full size, for the turntable panel.
+    Collection thumbnails are only ~150px. Fetched with the tracklist,
+    so it costs no extra request; empty if Discogs has no image."""
+    try:
+        images = release.images or []
+    except Exception:
+        return ""
+    primary = next((i for i in images if i.get("type") == "primary"), None)
+    chosen = primary or (images[0] if images else None)
+    return (chosen or {}).get("uri") or ""
 
 
 @app.route("/api/scrobble", methods=["POST"])

@@ -3,42 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Discogs &rarr; Last.fm Scrobbler</title>
+  <title>Handshake · Discogs &rarr; Last.fm</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header>
-    <h1>Discogs &rarr; Last.fm Scrobbler</h1>
-    <input id="search" type="text" placeholder="Search your collection (artist or album)&hellip;" autofocus>
-    <div class="search-scope" role="group" aria-label="Search scope">
-      <button type="button" id="scope-collection" class="scope-btn active">My collection</button>
-      <button type="button" id="scope-discogs" class="scope-btn">All of Discogs</button>
-    </div>
-    <button type="button" id="refresh-btn" class="refresh-btn" title="Reload your Discogs collection">&#8635; Refresh</button>
-  </header>
+  <div class="app">
+    <section class="left">
+      <header class="top">
+        <div class="brand">
+          <div class="mark" aria-hidden="true"><i></i><i></i></div>
+          <div><b>Handshake</b><small>Discogs &rarr; Last.fm</small></div>
+        </div>
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="text" placeholder="Search your records&hellip;" aria-label="Search" autofocus>
+        </label>
+        <div class="seg" role="group" aria-label="Search scope">
+          <button type="button" id="scope-collection" class="scope-btn active">My collection</button>
+          <button type="button" id="scope-discogs" class="scope-btn">All of Discogs</button>
+        </div>
+        <button type="button" id="refresh-btn" class="icon-btn" title="Reload your Discogs collection" aria-label="Reload your Discogs collection">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+        <div id="lastfm-status" class="lastfm">
+          <span id="lastfm-chip" class="chip hidden"><i></i>Last.fm connected</span>
+          <button type="button" id="lastfm-connect-btn" class="connect-btn hidden">Connect to Last.fm</button>
+        </div>
+      </header>
 
-  <div id="lastfm-banner" class="lastfm-banner hidden">
-    <span id="lastfm-banner-text">Not connected to Last.fm &mdash; real scrobbles are disabled until you connect.</span>
-    <button id="lastfm-connect-btn" class="lastfm-connect-btn">Connect to Last.fm</button>
-  </div>
+      <div class="head">
+        <h1>Pick a record. <em>Drop the needle.</em></h1>
+        <p id="status" class="status">Loading your collection&hellip;</p>
+      </div>
+      <p id="lastfm-banner-text" class="lastfm-note hidden"></p>
 
-  <main>
-    <p id="status">Loading your collection&hellip;</p>
-    <div id="grid" class="grid"></div>
-  </main>
+      <main id="grid" class="grid"></main>
+    </section>
 
-  <div id="modal-backdrop" class="modal-backdrop hidden">
-    <div class="modal">
-      <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
-      <h2 id="modal-title"></h2>
-      <ol id="modal-tracklist" class="tracklist"></ol>
-      <label class="dry-run-toggle">
-        <input type="checkbox" id="dry-run-checkbox" checked>
-        Dry run (preview only, don't submit to Last.fm)
-      </label>
-      <button id="scrobble-btn" class="scrobble-btn">Scrobble to Last.fm</button>
-      <p id="modal-result"></p>
-    </div>
+    <aside id="panel" class="panel" aria-live="polite">
+      <div id="panel-glow" class="glow"></div>
+      <div class="eyebrow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>On the turntable</div>
+
+      <div id="panel-empty" class="empty">
+        <div class="deck deck--empty" aria-hidden="true"><div class="disc"></div></div>
+        <p>Pick a record from your shelf to see its tracklist.</p>
+      </div>
+
+      <div id="panel-release" class="release hidden">
+        <div class="deck" aria-hidden="true"><div id="deck-disc" class="disc"></div><img id="deck-cover" alt=""></div>
+        <h2 id="release-title"></h2>
+        <p id="release-by" class="by"></p>
+        <ol id="tracklist" class="tracks"></ol>
+        <p id="release-note" class="note">Timed back from <b>now</b> using each track&rsquo;s length, so it reads like a listen that just ended.</p>
+        <p id="result" class="result"></p>
+        <div class="actions">
+          <label class="dry">
+            <span>Dry run <small>(preview only, nothing is sent)</small></span>
+            <input type="checkbox" id="dry-run-checkbox" class="switch" checked>
+          </label>
+          <button type="button" id="scrobble-btn" class="go">Scrobble</button>
+        </div>
+      </div>
+    </aside>
   </div>
 
   <script src="{{ url_for('static', filename='app.js') }}"></script>

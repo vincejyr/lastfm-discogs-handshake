@@ -4,13 +4,18 @@ Scrobble an album to Last.fm, from your Discogs collection or from
 Discogs' full database. Two interfaces, same underlying logic
 (`core.py`):
 
-- **`app.py`** — a local browser-based GUI: searchable album grid with
-  cover art, a toggle to search your collection or all of Discogs,
-  click an album to see its tracklist, one button to scrobble
+- **`app.py`** — a local browser-based GUI ("Handshake"): your records
+  as a shelf of sleeves, a toggle to search your collection or all of
+  Discogs, and a turntable panel that shows the picked album's
+  tracklist with the exact time each scrobble will get, one button to
+  scrobble
 - **`scrobble.py`** — a terminal-only CLI, collection-only, if you
   prefer that
 
 Both run entirely on your own machine. Nothing is hosted publicly.
+
+![The Handshake GUI: a grid of record sleeves on the left, and the picked record on the turntable panel with its tracklist, scrobble times, a dry-run switch and a Scrobble button](docs/screenshot.jpg)
+<sub>Shown with sample records.</sub>
 
 ## How it works
 
@@ -58,14 +63,17 @@ warn it's from an unidentified developer — right-click it and choose
 
 Either way, it opens `http://127.0.0.1:5050` in your browser
 automatically (override with `PORT=...` if 5050 is also taken). If you
-haven't connected to Last.fm yet, a banner at the
-top offers a **Connect to Last.fm** button — click it, approve access on
+haven't connected to Last.fm yet, a **Connect to Last.fm** button
+sits at the top right — click it, approve access on
 the Last.fm page that opens, then come back and click the button again
 to finish (this only needs to happen once; it saves a session key to
 `.lastfm_session_key`, gitignored, reused on every future run).
 
-Then search or browse the grid, click an album to see its tracklist,
-tick/untick "Dry run" and click **Scrobble to Last.fm**.
+Then search or browse the grid and click an album: it goes on the
+turntable panel with its tracklist and the time each track will be
+scrobbled at. With **Dry run** on (the default), the button previews the
+scrobbles without sending anything; switch it off and click **Scrobble**
+to send them.
 
 Use the **My collection / All of Discogs** toggle above the search box
 to switch between filtering your own collection and searching the full
@@ -97,3 +105,6 @@ python3 scrobble.py --dry-run
 - Tracks without a Discogs-listed duration default to 3 minutes for
   timestamp spacing purposes.
 - `.env` and `.lastfm_session_key` are gitignored — never commit them.
+- The GUI bundles two fonts in `static/fonts` so it works offline:
+  Bricolage Grotesque and JetBrains Mono, both under the SIL Open Font
+  License (license files alongside).
